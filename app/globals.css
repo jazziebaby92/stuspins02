@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vegas-gold: #FFD700;
+  --vegas-red: #DC143C;
+  --vegas-dark-red: #8B0000;
+  --vegas-purple: #4B0082;
+  --vegas-black: #1a1a2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, var(--vegas-black) 0%, var(--vegas-purple) 50%, var(--vegas-black) 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Slot Machine Frame */
+.slot-machine-frame {
+  background: linear-gradient(180deg, #2a2a4a 0%, #1a1a2e 100%);
+  border: 8px solid;
+  border-image: linear-gradient(180deg, #FFD700, #B8860B, #FFD700) 1;
+  box-shadow: 
+    0 0 30px rgba(255, 215, 0, 0.3),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Reel Container */
+.reel-container {
+  background: linear-gradient(180deg, #0a0a15 0%, #1a1a2e 50%, #0a0a15 100%);
+  border: 4px solid #B8860B;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+/* Individual Reel */
+.reel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-window {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, 
+    rgba(0,0,0,0.8) 0%, 
+    transparent 20%, 
+    transparent 80%, 
+    rgba(0,0,0,0.8) 100%
+  );
+}
+
+/* Symbol Styling */
+.symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Spin Button */
+.spin-button {
+  background: linear-gradient(180deg, #DC143C 0%, #8B0000 100%);
+  border: 4px solid #FFD700;
+  color: #FFD700;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 
+    0 6px 0 #5a0000,
+    0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.spin-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 0 #5a0000,
+    0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.spin-button:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 
+    0 2px 0 #5a0000,
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.spin-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Win Line */
+.win-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--vegas-gold), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.win-line.active {
+  opacity: 1;
+  animation: flash 0.3s ease-in-out 5;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: linear-gradient(180deg, #2a2a4a 0%, #1a1a2e 100%);
+  border: 6px solid;
+  border-image: linear-gradient(180deg, #FFD700, #B8860B, #FFD700) 1;
+  padding: 2rem;
+  text-align: center;
+  max-width: 90vw;
+  width: 400px;
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Lights decoration */
+.lights-border {
+  position: relative;
+}
+
+.lights-border::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: 
+    radial-gradient(circle at 10% 0%, var(--vegas-gold) 4px, transparent 4px),
+    radial-gradient(circle at 30% 0%, var(--vegas-red) 4px, transparent 4px),
+    radial-gradient(circle at 50% 0%, var(--vegas-gold) 4px, transparent 4px),
+    radial-gradient(circle at 70% 0%, var(--vegas-red) 4px, transparent 4px),
+    radial-gradient(circle at 90% 0%, var(--vegas-gold) 4px, transparent 4px),
+    radial-gradient(circle at 10% 100%, var(--vegas-red) 4px, transparent 4px),
+    radial-gradient(circle at 30% 100%, var(--vegas-gold) 4px, transparent 4px),
+    radial-gradient(circle at 50% 100%, var(--vegas-red) 4px, transparent 4px),
+    radial-gradient(circle at 70% 100%, var(--vegas-gold) 4px, transparent 4px),
+    radial-gradient(circle at 90% 100%, var(--vegas-red) 4px, transparent 4px);
+  pointer-events: none;
+  animation: flash 1s ease-in-out infinite;
+}
+
+/* Winning state */
+.winning .lights-border::before {
+  animation: flash 0.2s ease-in-out infinite;
+}
+
+/* Responsive symbol sizes */
+@media (max-width: 480px) {
+  .symbol {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .symbol {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .symbol {
+    font-size: 3.5rem;
+  }
+}
+
+/* Gold text effect */
+.gold-text {
+  background: linear-gradient(180deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.5));
+}
